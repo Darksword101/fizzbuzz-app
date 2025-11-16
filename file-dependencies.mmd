@@ -1,0 +1,16 @@
+graph LR
+    Index[index.html] --> Main[main.tsx]
+    Main --> App[App.tsx]
+    Main --> IndexCSS[index.css]
+    
+    App --> FizzBuzz[FizzBuzz.ts]
+    App --> AppCSS[App.css]
+    App --> React[React Library]
+    
+    Vite[vite.config.ts] --> Build[Build Process]
+    TSConfig[tsconfig.json] --> TypeScript[TypeScript Compiler]
+    Package[package.json] --> Dependencies[Dependencies]
+    
+    style FizzBuzz fill:#4caf50
+    style App fill:#2196f3
+    style Main fill:#ff9800

@@ -1,0 +1,34 @@
+classDiagram
+    class FizzBuzz {
+        -divisor1: number
+        -divisor2: number
+        -phrase1: string
+        -phrase2: string
+        +constructor(divisor1, divisor2, phrase1, phrase2)
+        +evaluate(num: number): string
+        +generate(limitNumber: number): string[]
+        +setDivisors(divisor1: number, divisor2: number): void
+        +setPhrases(phrase1: string, phrase2: string): void
+        +getConfig(): Config
+    }
+    
+    class App {
+        -fizzBuzzLimit: number
+        -divisor1: number
+        -divisor2: number
+        -phrase1: string
+        -phrase2: string
+        -results: string[]
+        +handleGenerate(): void
+        +render(): JSX.Element
+    }
+    
+    class Config {
+        +divisor1: number
+        +divisor2: number
+        +phrase1: string
+        +phrase2: string
+    }
+    
+    App --> FizzBuzz: uses
+    FizzBuzz --> Config: returns

@@ -1,0 +1,34 @@
+sequenceDiagram
+    participant User
+    participant App
+    participant State
+    participant Validation
+    participant FizzBuzz
+    participant UI
+    
+    User->>App: Enter inputs (limit, divisors, phrases)
+    App->>State: Update state values
+    
+    User->>App: Click Generate button
+    App->>Validation: Check divisor1 !== 0 && divisor2 !== 0
+    
+    alt Divisors are 0
+        Validation->>User: Show alert error
+    else Divisors valid
+        Validation->>App: Proceed
+        App->>App: Apply default phrases if empty
+        App->>FizzBuzz: new FizzBuzz(divisor1, divisor2, phrase1, phrase2)
+        FizzBuzz->>FizzBuzz: Store configuration
+        App->>FizzBuzz: generate(fizzBuzzLimit)
+        
+        loop For i = 0 to fizzBuzzLimit
+            FizzBuzz->>FizzBuzz: evaluate(i)
+            FizzBuzz->>FizzBuzz: Check divisibility
+            FizzBuzz->>FizzBuzz: Return phrase/empty string
+        end
+        
+        FizzBuzz->>App: Return results array
+        App->>State: Update results state
+        State->>UI: Re-render results grid
+        UI->>User: Display results
+    end

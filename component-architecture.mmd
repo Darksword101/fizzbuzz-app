@@ -1,0 +1,68 @@
+graph TB
+    subgraph "React Application"
+        User[User Interface] --> App[App.tsx<br/>Main Component]
+        
+        App --> State[React State Management]
+        State --> |fizzBuzzLimit| App
+        State --> |divisor1, divisor2| App
+        State --> |phrase1, phrase2| App
+        State --> |results array| App
+        
+        App --> InputSection[Input Controls Section]
+        InputSection --> LimitInput[Fizz Buzz Limit Input]
+        InputSection --> Div1Input[Divisor 1 Input]
+        InputSection --> Phrase1Input[Phrase 1 Input]
+        InputSection --> Div2Input[Divisor 2 Input]
+        InputSection --> Phrase2Input[Phrase 2 Input]
+        InputSection --> GenButton[Generate Button]
+        
+        GenButton --> |onClick| HandleGenerate[handleGenerate Function]
+        
+        HandleGenerate --> Validation{Validation<br/>divisor1/2 !== 0?}
+        Validation --> |Invalid| Alert[Alert Error Message]
+        Validation --> |Valid| DefaultCheck{Check Empty<br/>Phrases}
+        DefaultCheck --> |Apply Defaults| CreateInstance[Create FizzBuzz Instance]
+        
+        CreateInstance --> FizzBuzz[FizzBuzz.ts<br/>Business Logic Class]
+        
+        App --> ResultsSection[Results Display Section]
+        ResultsSection --> ResultGrid[Result Grid]
+        ResultGrid --> ResultItems[Result Items<br/>index: value]
+    end
+    
+    subgraph "FizzBuzz Class"
+        FizzBuzz --> Constructor[Constructor<br/>divisor1, divisor2<br/>phrase1, phrase2]
+        Constructor --> PrivateFields[Private Fields<br/>Store Configuration]
+        
+        FizzBuzz --> Generate[generate Method<br/>limitNumber]
+        Generate --> Loop[Loop 0 to limitNumber]
+        Loop --> Evaluate[evaluate Method<br/>num]
+        
+        Evaluate --> CheckDiv1{Divisible by<br/>divisor1?}
+        Evaluate --> CheckDiv2{Divisible by<br/>divisor2?}
+        
+        CheckDiv1 --> |Yes & Yes| CombinedPhrase[Return phrase1+phrase2]
+        CheckDiv1 --> |Yes Only| Phrase1[Return phrase1]
+        CheckDiv2 --> |Yes Only| Phrase2[Return phrase2]
+        CheckDiv1 --> |No & No| EmptyString[Return empty string]
+        
+        FizzBuzz --> SetDivisors[setDivisors Method<br/>Validation]
+        FizzBuzz --> SetPhrases[setPhrases Method]
+        FizzBuzz --> GetConfig[getConfig Method]
+        
+        Generate --> |Returns| ResultArray[String Array]
+        ResultArray --> |Updates| State
+    end
+    
+    subgraph "Styling"
+        App --> CSS1[App.css<br/>Component Styles]
+        App --> CSS2[index.css<br/>Global Theme]
+        CSS1 --> Theme[Light Blue Theme<br/>#e3f2fd, #1976d2]
+        CSS2 --> Theme
+    end
+    
+    style App fill:#1976d2,color:#fff
+    style FizzBuzz fill:#1976d2,color:#fff
+    style HandleGenerate fill:#64b5f6
+    style Validation fill:#ffb74d
+    style Theme fill:#e3f2fd,color:#1e3a5f
